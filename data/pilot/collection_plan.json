@@ -1,0 +1,84 @@
+{
+  "split": "pilot",
+  "seed": 20261229,
+  "images_per_arrangement": 5,
+  "arrangements": [
+    {
+      "id": 1,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "KS"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 2,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "2S",
+        "8C"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 3,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "7C",
+        "8H",
+        "AH"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 4,
+      "scene": "challenging",
+      "setting": "uneven light or glare",
+      "cards": [
+        "JC",
+        "5S"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 5,
+      "scene": "empty",
+      "setting": "plain surface",
+      "cards": [],
+      "variations": [
+        "normal",
+        "rotated view",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    }
+  ]
+}

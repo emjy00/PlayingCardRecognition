@@ -1,0 +1,10 @@
+# Desktop OpenCV supplies the camera windows, keyboard events and trackbars.
+numpy>=1.26,<3
+opencv-python>=4.10,<6
+
+# CPU inference with the YOLO11 detection checkpoint.
+ultralytics>=8.4.176,<9
+torch>=2.3,<3
+torchvision>=0.18,<1
+PySide6-Essentials>=6.7,<7
+matplotlib>=3.8,<4

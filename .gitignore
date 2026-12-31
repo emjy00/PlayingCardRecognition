@@ -1,0 +1,75 @@
+# Python environments, bytecode and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+.cache/
+
+# Machine-specific configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Editors and desktop files
+.idea/
+.vscode/
+.vs/
+*.iml
+*.code-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Local experiments and third-party checkout (contains its own .git and best.pt)
+/references/playing-card-detector/
+/results/
+/tester.id
+/build-cardlab.log
+/runs/
+*.log
+*.tmp
+*.cache
+*.pt
+*.pth
+*.onnx
+*.engine
+*.mlpackage/
+
+# Keep collection plans and directory markers. Keep local sessions private.
+/data/*/images/*
+!/data/*/images/.gitkeep
+/data/**/*.mp4
+/data/**/*.mov
+/data/**/*.avi
+/data/*/progress.json
+/data/*/annotations.csv
+/data/public/labels/
+/data/public/data.yaml
+
+# Local diagnostics, exported studies and packaged applications
+/kernel.errors.txt
+/diagnostic.txt
+*.zip
+*.exe

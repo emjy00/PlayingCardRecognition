@@ -1,0 +1,645 @@
+{
+  "split": "test",
+  "seed": 20261228,
+  "images_per_arrangement": 5,
+  "arrangements": [
+    {
+      "id": 1,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "5C"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 2,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "QH",
+        "6D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 3,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "7C",
+        "10H",
+        "8H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 4,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "6H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 5,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "2S",
+        "8S"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 6,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "KC",
+        "JH",
+        "5D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 7,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "3D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 8,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "9H",
+        "QS"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 9,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "8C",
+        "3C",
+        "AH"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 10,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "3H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 11,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "5H",
+        "4H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 12,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "10C",
+        "7D",
+        "10S"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 13,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "KS"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 14,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "5S",
+        "2D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 15,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "9C",
+        "AD",
+        "AS"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 16,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "2H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 17,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "9D",
+        "JC"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 18,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "9S",
+        "6C",
+        "KD"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 19,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "2C"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 20,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "10D",
+        "JS"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 21,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "8D",
+        "7S",
+        "JD"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 22,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "AC"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 23,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "QC",
+        "QD"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 24,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "4C",
+        "3S",
+        "4S"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 25,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "KH"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 26,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "6S",
+        "7H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 27,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "4D",
+        "3D",
+        "9S"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 28,
+      "scene": "single",
+      "setting": "standard",
+      "cards": [
+        "AH"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 29,
+      "scene": "two",
+      "setting": "standard",
+      "cards": [
+        "8C",
+        "3S"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 30,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "8H",
+        "JS",
+        "10D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 31,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "7S",
+        "2D",
+        "10H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 32,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "QS",
+        "5S",
+        "4H"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 33,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "7D",
+        "KC",
+        "QC"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 34,
+      "scene": "three",
+      "setting": "standard",
+      "cards": [
+        "JD",
+        "AD",
+        "AC"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 35,
+      "scene": "challenging",
+      "setting": "low light",
+      "cards": [
+        "5D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 36,
+      "scene": "challenging",
+      "setting": "uneven light or glare",
+      "cards": [
+        "7C",
+        "10C"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 37,
+      "scene": "challenging",
+      "setting": "cluttered background",
+      "cards": [
+        "JH",
+        "2C",
+        "6D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 38,
+      "scene": "challenging",
+      "setting": "mild partial occlusion",
+      "cards": [
+        "2S",
+        "8D"
+      ],
+      "variations": [
+        "normal",
+        "rotated cards",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 39,
+      "scene": "empty",
+      "setting": "plain surface",
+      "cards": [],
+      "variations": [
+        "normal",
+        "rotated view",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    },
+    {
+      "id": 40,
+      "scene": "empty",
+      "setting": "cluttered background",
+      "cards": [],
+      "variations": [
+        "normal",
+        "rotated view",
+        "oblique view",
+        "changed distance",
+        "shifted perspective"
+      ]
+    }
+  ]
+}
