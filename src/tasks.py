@@ -49,7 +49,7 @@ class Task(QThread):
     report = Signal(str)
 
     def __init__(self, job, settings, camera=0, resolution="1280 × 720", mode="Hybrid",
-                 size=640, path=None, split="pilot", model=None, partial=False):
+                 size=640, path=None, split="pilot", model=None, partial=False, model_folder=None):
         super().__init__()
         self.job, self.settings, self.camera = job, settings, camera
         self.resolution, self.mode, self.size = resolution, mode, size
@@ -58,6 +58,7 @@ class Task(QThread):
         self.feed = None
         self.frames = 0
         self.partial = partial
+        self.model_folder = model_folder
         self.fps = 0
 
     def run(self):
@@ -72,7 +73,11 @@ class Task(QThread):
             modes = ["Baseline", "Hybrid"] if self.mode == "Compare" else [self.mode]
             if self.job != "collect" and self.mode != "Geometry" and self.model is None:
                 self.status.emit("Loading recognition model…")
-                self.model = load()
+                if self.model_folder:
+                    from manager_jobs import load_model
+                    self.model = load_model(self.model_folder)
+                else:
+                    self.model = load()
             if not self.path and not self.isInterruptionRequested():
                 self.status.emit("Opening camera…")
                 cap = open_camera(self.camera)

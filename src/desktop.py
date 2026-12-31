@@ -101,6 +101,7 @@ class Window(QWidget):
         self.setWindowTitle("CardLab   /   Playing card recognition")
         self.resize(1250, 805)
         self.task = self.model = self.last = self.report_path = None
+        self.recognition_model = self.manager = None
         self.config = QSettings("CardLab", "Desktop")
         self.options = {k: self.config.value(k, v, type=type(v)) for k, v in dict(
             camera=0, resolution="1280 × 720", confidence=50, low=50, high=150,
@@ -125,6 +126,10 @@ class Window(QWidget):
         outer.addWidget(self.status)
         self.exchange = Exchange(self)
         self.tabs.addTab(self.exchange, "Research & reports")
+        if not FROZEN:
+            from dataset_manager import Manager
+            self.manager = Manager(self, Preview)
+            self.tabs.addTab(self.manager, "Dataset Manager")
         self.tabs.currentChanged.connect(lambda _: self.exchange.refresh())
         if FROZEN:
             self.tabs.setCurrentWidget(self.exchange)
@@ -411,7 +416,8 @@ class Window(QWidget):
             self.task.requestInterruption()
             self.status.setText("Stopping…")
             return
-        if not MODEL.is_file() and (job=="study" or job=="live" and self.mode.currentText()!="Geometry"):
+        if not MODEL.is_file() and (job=="study" or job=="live" and not self.recognition_model
+                                     and self.mode.currentText()!="Geometry"):
             self.tabs.setCurrentWidget(self.exchange)
             self.status.setText("Import or download the model to continue.")
             return
@@ -419,7 +425,8 @@ class Window(QWidget):
         settings["confidence"] = self.options["confidence"]/100
         self.task = Task(job, settings, self.options["camera"], self.options["resolution"],
                          self.mode.currentText(), int(self.size_input.currentText()), path,
-                         self.target.currentText(), self.model, partial=partial)
+                         self.target.currentText(), self.model, partial=partial,
+                         model_folder=self.recognition_model)
         self.task.status.connect(self.status.setText)
         self.task.error.connect(self.failed)
         self.task.report.connect(self.completed)
@@ -566,6 +573,10 @@ class Window(QWidget):
             QMessageBox.warning(self, "Save failed", redact(exc))
 
     def closeEvent(self, event):
+        if self.manager and self.manager.process:
+            self.status.setText("Cancel the Dataset Manager job or let it finish before closing.")
+            event.ignore()
+            return
         if self.exchange.job:
             self.status.setText("Wait for the current file operation to finish.")
             event.ignore()

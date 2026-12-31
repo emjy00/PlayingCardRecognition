@@ -8,6 +8,33 @@ Run **Setup.cmd** with Python 3.12 and uv installed, then open **CardLab.cmd**. 
 & "$env:LOCALAPPDATA\CardLab\env312\Scripts\python.exe" -B src/public_cards.py
 ~~~
 
+## Dataset Manager
+
+Open **CardLab.cmd → Dataset Manager** for local folder imports, CPU training and evaluation. The **Dataset** tab still handles guided photo and webcam collection. The separate portable tester does not include training.
+
+1. Select **Keep existing splits** or **New automatic split** before choosing **Import folder**. Select the parent folder containing the images, labels and class list. The importer walks subfolders, copies decoded images as PNGs with generated names, and leaves the originals untouched. Allow space for these copies and temporary training files.
+2. Review the detected formats, split totals and class counts. Use **Previous**, **Next**, **Original** and **Annotations** to inspect the labels. Imported sets have timestamped IDs. Reimport with a new split to create another copy.
+3. Choose **Fine-tune selected** with the verified original or a saved model, or **Train from scratch** for a new YOLO11n detector. Set the epoch count and image size, then click **Train**. Start with one epoch to check the pipeline. Each completed run saves a new model automatically. **Cancel job** stops the worker and discards unfinished training.
+4. Select a model, image size and split, then click **Evaluate**. Choose **test** for held-out results. Check **Predictions** against **Annotations**. The latest evaluation for that dataset replaces its previous preview and report.
+5. Click **Use for recognition** to apply a 52-card model to new photos and live sessions until restart. Choose **Original** and click again to switch back. Other class sets stay in Dataset Manager. The guided **Evaluation** and **Research & reports** tabs always use the original verified checkpoint.
+
+### Supported inputs
+
+| Format | Folder contents | Available actions |
+| --- | --- | --- |
+| YOLO detection | Matching image and text stems under images and labels, or side by side. Each line contains class ID, center x, center y, width and height in normalized coordinates. Supply names in a root data.yaml or classes.txt in ID order. | Train, predict and score boxes |
+| CSV boxes | annotations.csv or _annotations.csv with filename, class, xmin, ymin, xmax and ymax in pixels, one row per object | Train, predict and score boxes |
+| Image labels | CardLab annotations.csv with filename and ground_truth JSON arrays, a filename and class or label CSV, or folders named for card codes or listed classes | Predict and score image identities |
+| Photos only | JPEG, PNG, WebP, BMP or TIFF | Preview and predict without accuracy scores |
+
+Use standard card codes such as AS, 10H and KD. Card-only training uses all 52 output labels, even if a subset is present. Without a class list, numeric YOLO IDs use generic names such as class_0. Verify class names before training. An empty YOLO text file marks an image as a known negative. Missing labels are never assumed to mean an empty image. Segmentation polygons and COCO JSON are unsupported.
+
+Existing train, val, valid, validation and test subfolders are recognized. Unassigned groups are split deterministically with seed 42. By default about 80% go to training and the remainder is divided between validation and test. Ratios are by group, so small sets can differ. Three independent groups are needed for three nonempty splits. Exact decoded duplicates are removed, and shared CSV arrangement IDs stay together. Check that near-duplicates and related sessions do not cross splits. Training needs at least one positive training box and annotated validation data. Test images are excluded from training. Do not use the same images to train and claim independent test performance.
+
+Evaluation uses direct YOLO predictions at 0.50 confidence. Boxes match one-to-one by class with intersection over union of at least 0.50. Image labels compare unique identities. Precision, recall and F1 pool the matches across labeled images. Exact matches have no missed or extra detections. Unlabeled images receive predictions only. The model's training validation metrics are separate from this evaluation.
+
+The Git-ignored library/ folder holds managed datasets, predictions and saved weights. Treat it as private because pictures can contain identifying details. The weights.pt files contain tensors for CardLab's loader and require the accompanying model.json. They are separate from the original models/best.pt. Keep the local library when moving your work to another computer.
+
 ## Windows tester release
 
 The portable CardLab.exe opens the guided tester only. See [TESTER-GUIDE.md](TESTER-GUIDE.md). It saves photos under `%LOCALAPPDATA%\CardLabTester` and runs Baseline and Hybrid 640 at export. With permission, the first export downloads and verifies the checkpoint if no verified copy exists beside the EXE or in the previous CardLab profile. The release omits weights and local data. Run `CardLab.exe --self-test` after model setup and check diagnostic.txt in the tester folder. Open CardLab.cmd for the full research workspace and import the latest ZIP per tester in its report exchange. Lighting, background and camera angle are unreported unless measured separately. The condition column records the requested view and input source.

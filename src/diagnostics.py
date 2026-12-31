@@ -27,7 +27,7 @@ def run():
         win = desktop.Window()
         win.show()
         app.processEvents()
-        assert win.tabs.count()==4 and not win.exchange.images.isChecked()
+        assert win.tabs.count()==(5 if win.manager else 4) and not win.exchange.images.isChecked()
         bad = root/'bad.pt'
         bad.write_bytes(b'invalid')
         try:

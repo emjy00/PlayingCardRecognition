@@ -73,3 +73,6 @@ desktop.ini
 /diagnostic.txt
 *.zip
 *.exe
+
+# Dataset Manager imports, trained weights and local evaluation reports
+/library/
