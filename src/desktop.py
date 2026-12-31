@@ -188,6 +188,7 @@ class Window(QWidget):
     def data_page(self):
         self.split = combo(["pilot", "test"])
         self.collect_btn = button("Start camera", lambda: self.toggle("collect"), True)
+        self.photo_btn = button("Add photo", self.add_photo)
         self.capture_btn = button("Capture & review", self.capture, True)
         self.capture_btn.setEnabled(False)
         self.review_btn = button("Review pending", self.review)
@@ -198,7 +199,7 @@ class Window(QWidget):
         self.data.addWidget(self.bar)
         row = QHBoxLayout()
         self.data.addLayout(row, 1)
-        self.camera = Preview("Start the camera to collect original frames.")
+        self.camera = Preview("Add a photo from this PC or start the camera.")
         row.addWidget(self.camera, 3)
         box, body = panel()
         box.setMinimumWidth(285)
@@ -212,6 +213,7 @@ class Window(QWidget):
         hint.setWordWrap(True)
         body.addWidget(hint)
         body.addWidget(self.review_btn)
+        body.addWidget(self.photo_btn)
         body.addWidget(self.capture_btn)
         self.split.currentTextChanged.connect(self.plan)
         self.plan()
@@ -219,6 +221,7 @@ class Window(QWidget):
     def plan(self):
         split = self.split.currentText()
         self.number = None
+        self.photo_btn.setEnabled(False)
         self.capture_btn.setEnabled(False)
         self.review_btn.hide()
         try:
@@ -245,9 +248,24 @@ class Window(QWidget):
                 ("   ".join(self.labels) or "Empty table") + "\n\n" + scene["setting"].capitalize()
                 + "\n" + scene["variations"][self.shot-1].capitalize())
             self.review_btn.setVisible(bool(self.unreviewed))
+            self.photo_btn.setEnabled(not self.task and not self.unreviewed)
         except Exception as exc:
             self.number = None
             self.guide.setText(redact(exc))
+
+    def add_photo(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Choose a dataset photo", "", "Images (*.png *.jpg *.jpeg *.bmp *.webp)")
+        if not path:
+            return
+        try:
+            image = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_COLOR)
+        except (OSError, ValueError, cv2.error):
+            image = None
+        if image is None:
+            QMessageBox.warning(self, "Add photo", "Unable to read this photo. Choose another image.")
+            return
+        self.confirm(image, False, imported=True)
 
     def review(self):
         image = cv2.imread(str(self.ds.root / "images" / self.unreviewed["filename"]))
@@ -256,7 +274,7 @@ class Window(QWidget):
     def capture(self):
         self.confirm(self.last[0], False)
 
-    def confirm(self, image, saved):
+    def confirm(self, image, saved, imported=False):
         if image is None:
             QMessageBox.warning(self, "Review", "Unable to read frame.")
             return
@@ -284,6 +302,8 @@ class Window(QWidget):
                 values = {k: e.text().strip() for k, e in fields.items()}
                 if not all(values.values()):
                     raise ValueError("Complete all condition fields.")
+                if imported:
+                    values["condition"] = "photo / " + values["condition"]
                 if not saved:
                     self.ds.capture(self.number, self.shot, self.labels if self.ds.group(self.number)
                                     else actual, image)
@@ -300,7 +320,7 @@ class Window(QWidget):
         description = label("", "muted")
         def describe(split):
             description.setText("Public  ·  200 synthetic images  ·  Training overlap unknown" if split == "public"
-                                else f"{split.title()}  ·  {TARGETS[split]} human-reviewed camera images")
+                                else f"{split.title()}  ·  {TARGETS[split]} human-reviewed images")
         self.target.currentTextChanged.connect(describe)
         describe(self.target.currentText())
         self.study.addWidget(description)
@@ -418,6 +438,7 @@ class Window(QWidget):
         self.task.start()
 
     def busy(self, state):
+        self.photo_btn.setEnabled(bool(not state and self.number and not self.unreviewed))
         for index in range(self.tabs.count()):
             self.tabs.setTabEnabled(index, not state or self.tabs.currentIndex() == index)
         for w in (self.settings_btn, self.mode, self.size_input, self.open_btn, self.split, self.target):
@@ -446,7 +467,7 @@ class Window(QWidget):
         if task.job=="study" and task.partial and not self.failed_message and not task.isInterruptionRequested():
             self.tabs.setCurrentWidget(self.exchange)
         if task.job == "collect":
-            self.camera.reset("Camera off")
+            self.camera.reset("Add a photo from this PC or start the camera.")
             self.last = None
         if task.job == "live" and self.last and not task.path:
             self.source.setText("LAST FRAME   /   CAMERA OFF")
